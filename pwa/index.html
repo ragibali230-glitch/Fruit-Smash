@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF5A36" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fruit &amp; Smash" />
+  <title>Fruit &amp; Smash</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Subtle sunlit bokeh backdrop -->
+    <div class="bokeh-layer" aria-hidden="true">
+      <span class="bokeh bokeh-gold"></span>
+      <span class="bokeh bokeh-mint"></span>
+      <span class="bokeh bokeh-coral"></span>
+      <span class="bokeh bokeh-sky"></span>
+    </div>
+
+    <main class="screen-host">
+      <!-- HOME SCREEN -->
+      <section id="screen-home" class="screen active" aria-label="Home">
+        <div class="home-scroll">
+          <header class="home-header">
+            <div class="brand-group">
+              <img src="./logo.png" alt="Fruit &amp; Smash icon" class="brand-logo" />
+              <div>
+                <h1 class="brand-title">Fruit &amp; Smash</h1>
+                <p class="brand-subtitle">Pick a game &bull; 3 modes inside</p>
+              </div>
+            </div>
+            <button id="btn-open-settings" class="icon-circle-btn" type="button" aria-label="Open settings">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </header>
+
+          <div class="hero-cards">
+            <button id="card-fruit-rush" class="hero-card hero-card--fruit" type="button" data-game="fruit_rush">
+              <img src="./fruit-rush-banner.jpg" alt="Fruit Rush arcade banner" class="hero-card-img" />
+              <div class="hero-card-scrim hero-card-scrim--fruit"></div>
+              <div class="hero-card-gloss"></div>
+              <div class="hero-card-content">
+                <div class="hero-stats">
+                  <span class="glass-pill" id="home-fruit-level">Lv 1</span>
+                  <span class="glass-pill hidden" id="home-fruit-score">0</span>
+                </div>
+                <div class="hero-copy">
+                  <h2>Fruit Rush</h2>
+                  <p>Fast Counting &amp; Picking</p>
+                  <span class="play-chip play-chip--fruit">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                    PLAY
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <button id="card-bottle-smash" class="hero-card hero-card--bottle" type="button" data-game="bottle_smash">
+              <img src="./bottle-smash-banner.jpg" alt="Bottle Smash arcade banner" class="hero-card-img" />
+              <div class="hero-card-scrim hero-card-scrim--bottle"></div>
+              <div class="hero-card-gloss"></div>
+              <div class="hero-card-content">
+                <div class="hero-stats">
+                  <span class="glass-pill" id="home-bottle-level">Lv 1</span>
+                  <span class="glass-pill hidden" id="home-bottle-score">0</span>
+                </div>
+                <div class="hero-copy">
+                  <h2>Bottle Smash</h2>
+                  <p>Slingshot Knockdown</p>
+                  <span class="play-chip play-chip--bottle">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                    PLAY
+                  </span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="quick-chips">
+            <span class="quick-chip"><span class="dot dot-coral"></span>1v1 Split</span>
+            <span class="quick-chip"><span class="dot dot-sky"></span>VS AI Bot</span>
+            <span class="quick-chip"><span class="dot dot-mint"></span>Solo Lvls</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE SELECT SCREEN -->
+      <section id="screen-modes" class="screen" aria-label="Choose mode">
+        <div class="mode-scroll">
+          <header class="sub-header">
+            <button id="btn-modes-back" class="icon-circle-btn" type="button" aria-label="Back to home">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="sub-header-titles">
+              <h2 id="mode-game-title">Fruit Rush</h2>
+              <p>Choose your play mode</p>
+            </div>
+            <div class="score-pill">
+              <span class="star-icon">&#9733;</span>
+              <span id="mode-high-score">0</span>
+            </div>
+          </header>
+
+          <div class="mode-banner-wrap">
+            <img id="mode-banner-img" src="./fruit-rush-banner.jpg" alt="Game banner" />
+          </div>
+
+          <div class="mode-list">
+            <button id="btn-mode-1v1" class="mode-card" type="button">
+              <span class="mode-icon mode-icon--coral">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              </span>
+              <span class="mode-text">
+                <strong>1v1 Split-Screen</strong>
+                <small id="mode-1v1-sub">P1 bottom, P2 top rotated 180&deg;</small>
+              </span>
+            </button>
+
+            <button id="btn-mode-ai" class="mode-card" type="button">
+              <span class="mode-icon mode-icon--sky">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2a2 2 0 0 1 2 2v1h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-5 5v1.5h4V16h-4z"/></svg>
+              </span>
+              <span class="mode-text">
+                <strong>VS AI Bot</strong>
+                <small id="mode-ai-sub">Selected: Medium AI &mdash; tap to change</small>
+              </span>
+            </button>
+
+            <div id="panel-ai-diff" class="expand-panel hidden">
+              <p class="panel-label">Bot Difficulty</p>
+              <div class="diff-row">
+                <button class="diff-btn" data-diff="easy" type="button">Easy</button>
+                <button class="diff-btn active" data-diff="medium" type="button">Medium</button>
+                <button class="diff-btn" data-diff="hard" type="button">Hard</button>
+              </div>
+              <button id="btn-start-bot" class="primary-btn btn-sky" type="button">Start vs Medium Bot</button>
+            </div>
+
+            <button id="btn-mode-solo" class="mode-card" type="button">
+              <span class="mode-icon mode-icon--mint">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              </span>
+              <span class="mode-text">
+                <strong>Solo Levels</strong>
+                <small id="mode-solo-sub">Unlocked Level 1 of 12</small>
+              </span>
+            </button>
+
+            <div id="panel-solo-levels" class="expand-panel hidden">
+              <p class="panel-label">Select Level</p>
+              <div id="solo-level-grid" class="level-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME 1: FRUIT RUSH -->
+      <section id="screen-fruit-rush" class="screen screen--game" aria-label="Fruit Rush game">
+        <div id="rush-solo-wrap" class="rush-solo-wrap hidden">
+          <div class="rush-top-bar">
+            <button id="btn-rush-solo-back" class="icon-circle-btn" type="button" aria-label="Back to modes">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="rush-meta">
+              <div id="rush-level-label" class="rush-level-label">Level 1</div>
+              <div id="rush-hearts" class="hearts-row" aria-label="Hearts"></div>
+            </div>
+            <div id="rush-solo-score" class="score-pill score-pill--mint">0</div>
+          </div>
+
+          <div class="timer-row">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+            <div class="progress-track">
+              <div id="rush-timer-fill" class="progress-fill"></div>
+            </div>
+            <span id="rush-timer-text" class="timer-text">22s</span>
+          </div>
+
+          <div id="rush-callout" class="rush-callout">
+            <span id="rush-callout-label">PICK ONLY</span>
+            <span id="rush-callout-icon" class="callout-icon"></span>
+            <span id="rush-callout-name" class="callout-name">BANANA</span>
+            <span id="rush-callout-left" class="callout-left">3 left</span>
+          </div>
+
+          <div id="rush-popup-zone" class="rush-popup-zone"></div>
+
+          <div class="rush-grid-center">
+            <div id="rush-solo-grid" class="fruit-grid"></div>
+          </div>
+        </div>
+
+        <div id="rush-duel-wrap" class="rush-duel-wrap hidden">
+          <div id="rush-p2-panel" class="duel-panel duel-panel--p2">
+            <div class="duel-header">
+              <span id="rush-p2-label" class="duel-name duel-name--sky">PLAYER 2</span>
+              <span class="duel-target-pill">
+                <span id="rush-p2-status">PICK</span>
+                <span id="rush-p2-icon" class="mini-fruit-icon"></span>
+                <span id="rush-p2-left">5/5</span>
+              </span>
+            </div>
+            <div id="rush-p2-grid" class="fruit-grid fruit-grid--duel"></div>
+          </div>
+
+          <div class="duel-divider">
+            <span class="divider-line"></span>
+            <button id="btn-rush-duel-back" class="icon-circle-btn icon-circle-btn--sm" type="button" aria-label="Exit match">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="divider-line"></span>
+          </div>
+
+          <div id="rush-p1-panel" class="duel-panel duel-panel--p1">
+            <div class="duel-header">
+              <span class="duel-name duel-name--coral">PLAYER 1</span>
+              <span class="duel-target-pill">
+                <span id="rush-p1-status">PICK</span>
+                <span id="rush-p1-icon" class="mini-fruit-icon"></span>
+                <span id="rush-p1-left">5/5</span>
+              </span>
+            </div>
+            <div id="rush-p1-grid" class="fruit-grid fruit-grid--duel"></div>
+          </div>
+        </div>
+
+        <canvas id="rush-confetti-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- GAME 2: BOTTLE SMASH -->
+      <section id="screen-bottle-smash" class="screen screen--game" aria-label="Bottle Smash game">
+        <canvas id="smash-canvas" class="smash-canvas"></canvas>
+
+        <div class="smash-hud">
+          <button id="btn-smash-back" class="icon-circle-btn" type="button" aria-label="Back to modes">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <div id="smash-hud-solo" class="smash-pill">
+            <strong id="smash-level-label">Lv 1</strong>
+            <div id="smash-balls-row" class="balls-row"></div>
+            <span id="smash-left-label" class="smash-left">3 left</span>
+          </div>
+
+          <div id="smash-hud-duel" class="smash-pill hidden">
+            <span id="smash-p1-stat" class="turn-stat">P1: 7</span>
+            <strong id="smash-turn-label">P1 TURN</strong>
+            <span id="smash-p2-stat" class="turn-stat">P2: 7</span>
+          </div>
+
+          <button id="btn-smash-restart" class="icon-circle-btn" type="button" aria-label="Restart level">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+        </div>
+
+        <div id="smash-hint-pill" class="smash-hint">Pull back &amp; release to smash! Avoid bombs!</div>
+      </section>
+    </main>
+
+    <!-- BALANCED BANNER AD HOOK (max-height: 44px) -->
+    <footer id="ad-banner" class="ad-banner" role="region" aria-label="Banner ad slot">
+      <span class="ad-badge">AD</span>
+      <span class="ad-text">Test Banner Ad</span>
+    </footer>
+
+    <!-- SETTINGS MODAL -->
+    <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="settings-heading">Settings</h3>
+          <button id="btn-close-settings" class="icon-plain-btn" type="button" aria-label="Close settings">&times;</button>
+        </div>
+
+        <label class="setting-row">
+          <span class="setting-info">
+            <span class="setting-icon setting-icon--sky">&#128266;</span>
+            <span>Sound Effects</span>
+          </span>
+          <input id="toggle-sound" type="checkbox" class="toggle-input" checked />
+          <span class="toggle-track"></span>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-info">
+            <span class="setting-icon setting-icon--mint">&#128243;</span>
+            <span>Vibration Feedback</span>
+          </span>
+          <input id="toggle-vibration" type="checkbox" class="toggle-input" checked />
+          <span class="toggle-track"></span>
+        </label>
+
+        <button id="btn-reset-progress" class="danger-btn" type="button">Reset Progress</button>
+        <div id="confirm-reset-box" class="confirm-reset hidden">
+          <p>Reset all unlocked levels &amp; high scores?</p>
+          <div class="confirm-actions">
+            <button id="btn-cancel-reset" class="text-btn" type="button">Cancel</button>
+            <button id="btn-confirm-reset" class="danger-solid-btn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <p class="version-note">Fruit &amp; Smash &bull; v1.0.0</p>
+      </div>
+    </div>
+
+    <!-- RESULT / GAME OVER MODAL -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-card--center">
+        <h3 id="result-headline" class="result-headline">Level Cleared!</h3>
+        <div id="result-stars" class="result-stars"></div>
+        <p id="result-score" class="result-score hidden">Score: 0</p>
+
+        <button id="btn-result-next" class="primary-btn btn-mint hidden" type="button">Next Level</button>
+        <button id="btn-result-reward" class="primary-btn btn-gold hidden" type="button">Watch Video (+8s Time)</button>
+        <button id="btn-result-retry" class="primary-btn btn-coral" type="button">Play Again</button>
+        <button id="btn-result-exit" class="text-btn" type="button">Back to Modes</button>
+      </div>
+    </div>
+
+    <!-- INTERSTITIAL AD PREVIEW MODAL -->
+    <div id="modal-interstitial" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-card--center">
+        <div class="ad-modal-badge ad-modal-badge--sky">&#128226;</div>
+        <h3>Interstitial Preview</h3>
+        <p id="interstitial-copy" class="modal-subcopy">Shown every 5 completed matches. Active gameplay is never interrupted.</p>
+        <div class="progress-track">
+          <div id="interstitial-progress" class="progress-fill progress-fill--sky"></div>
+        </div>
+        <button id="btn-close-interstitial" class="primary-btn btn-coral" type="button" disabled>Close in 3s</button>
+      </div>
+    </div>
+
+    <!-- REWARDED VIDEO PREVIEW MODAL -->
+    <div id="modal-rewarded" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-card--center">
+        <div class="ad-modal-badge ad-modal-badge--gold">&#9654;</div>
+        <h3>Rewarded Video Preview</h3>
+        <p id="rewarded-copy" class="modal-subcopy">Playing short preview...</p>
+        <div class="progress-track">
+          <div id="rewarded-progress" class="progress-fill"></div>
+        </div>
+        <button id="btn-claim-reward" class="primary-btn btn-mint" type="button" disabled>Watching...</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

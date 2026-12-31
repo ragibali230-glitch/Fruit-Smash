@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="refresh" content="0; url=./pwa/index.html" />
+  <title>Fruit &amp; Smash</title>
+  <link rel="icon" href="./pwa/logo.png" type="image/png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #E8F4FF 0%, #F8FBFF 100%);
+      color: #162238;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #FFFFFF;
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 40px rgba(22, 34, 56, 0.12);
+      max-width: 360px;
+      width: 100%;
+    }
+    img {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(255, 90, 54, 0.28);
+    }
+    h1 {
+      margin: 16px 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 20px;
+      color: #566885;
+      font-size: 14px;
+    }
+    a {
+      display: inline-block;
+      background: linear-gradient(135deg, #FF5A36, #FFB703);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 13px 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(255, 90, 54, 0.30);
+    }
+  </style>
+  <script>
+    window.location.replace("./pwa/index.html" + window.location.search + window.location.hash);
+  </script>
+</head>
+<body>
+  <main class="card">
+    <img src="./pwa/logo.png" alt="Fruit &amp; Smash logo" />
+    <h1>Fruit &amp; Smash</h1>
+    <p>Opening the arcade web app&hellip;</p>
+    <a href="./pwa/index.html">Launch Game</a>
+  </main>
+</body>
+</html>

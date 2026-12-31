@@ -1,0 +1,6 @@
+{
+  "name": "Fruit & Smash",
+  "description": "Fast-paced 2-game arcade featuring Fruit Rush and Bottle Smash with 1v1 split-screen, VS AI bot, and progressive solo levels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

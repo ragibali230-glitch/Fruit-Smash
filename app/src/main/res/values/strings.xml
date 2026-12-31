@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Fruit &amp; Smash</string>
+    <string name="app_version">v1.0.0</string>
+    <string name="game_fruit_rush">Fruit Rush</string>
+    <string name="game_bottle_smash">Bottle Smash</string>
+    <string name="fruit_rush_tagline">Fast Counting &amp; Picking</string>
+    <string name="bottle_smash_tagline">Slingshot Knockdown</string>
+    <string name="mode_1v1">1v1 Split-Screen</string>
+    <string name="mode_ai">VS AI Bot</string>
+    <string name="mode_solo">Solo Levels</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_sound">Sound Effects</string>
+    <string name="settings_vibration">Vibration Feedback</string>
+    <string name="settings_reset">Reset Progress</string>
+    <string name="ad_banner_label">Test Banner Ad</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_fruit_rush_banner">Fruit Rush game artwork</string>
+    <string name="cd_bottle_smash_banner">Bottle Smash game artwork</string>
+</resources>
